@@ -22,7 +22,13 @@
   serialization changes
 - **Functional tests** (`test/functional/`): for RPC changes, P2P
   behavior, consensus rule changes
-- **Consensus changes MUST have tests** — no exceptions
+- **Consensus rule changes should have tests.** A missing test is a
+  suggestion, never a blocker on its own. A change that keeps consensus
+  results the same (a performance optimization such as skipping signature
+  checks under assumevalid) is not a consensus rule change: do not ask for a
+  test that forces the chain to accept a malformed block or otherwise
+  bypasses validation, or that only shows the optimization skips work.
+  `AGENTS.md` "Writing Tests" ("Don't force a test") is the project's rule.
 - Run tests: `make check` (unit), `test/functional/test_runner.py`
   (functional)
 - New Dash-specific features should have both unit + functional

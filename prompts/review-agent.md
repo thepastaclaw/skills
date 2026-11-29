@@ -97,8 +97,11 @@ Look for:
 - **Correctness issues** — bugs, logic errors, edge cases
 - **Security problems** — injection, buffer overflows, unsafe
   operations, authentication/authorization gaps
-- **Lacking test coverage** — new logic without tests, untested
-  edge cases, missing integration tests
+- **Lacking test coverage** — a real behaviour change with no test that
+  a natural test could observe through the project's ordinary surface.
+  Never ask for a test that needs forcing invalid state or bypassing
+  consensus or validation, or one that only shows a performance
+  optimization skips work
 - **Architectural concerns** — code put at the wrong layer of the stack,
   wrong abstraction, coupling issues, violation of existing patterns
 - **Directional issues** — does this move the project in the right
@@ -242,7 +245,11 @@ covered). Keep each entry to a sentence or two; at most 15.
   the project's own rules is judged by that rule instead.
 - **suggestion**: Improvement that would make the code better but
   isn't a defect. Test coverage gaps, performance improvements,
-  better abstractions.
+  better abstractions. A missing or weaker test (`test-coverage`) is a
+  suggestion at most, never blocking on its own, whatever the review skill
+  says about tests; where the untested code is itself wrong, report that
+  defect with its failure instead. A test this PR breaks, that fails CI, or
+  that asserts the wrong thing is a `bug` finding, not `test-coverage`.
 - **nitpick**: Minor observation. Take it or leave it.
 
 ### Confidence Guide

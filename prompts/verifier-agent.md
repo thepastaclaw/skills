@@ -71,6 +71,21 @@ For EACH reviewer finding:
      finding that blocks under one of the project's own rules (layer
      ownership, a backport's missing hunk or follow-up) is judged by that
      rule instead.
+   - For a `test-coverage` finding (a missing or weaker test): it is never
+     blocking on its own, whatever the review skill says about tests; keep it
+     at most as a suggestion. Keep it only for a real behaviour change that a
+     natural test can observe through the project's ordinary surface (a unit
+     test of the public interface, a functional test over RPC or P2P). Drop
+     it, saying why, when the test it asks for would need forcing invalid
+     state or bypassing consensus or validation (for example, accepting a
+     malformed block under assumevalid, or injecting private state), or
+     would exist only to show that a performance optimization skips work.
+     Where the untested code is itself wrong, report that defect with its
+     failure, as a `bug` or `logic` finding, not the missing test. A test
+     this PR breaks, that fails CI, or that asserts the wrong thing is a
+     `bug` finding, and a backport's missing upstream test hunk is a
+     prerequisite claim judged by the backport rules; neither is
+     `test-coverage`.
 3. **Scope-gate the finding:**
    - Identify the PR's stated goal from the title, description,
      linked issues, changed files, and conversation.
