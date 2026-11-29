@@ -248,7 +248,8 @@ covered). Keep each entry to a sentence or two; at most 15.
   better abstractions. A missing or weaker test (`test-coverage`) is a
   suggestion at most, never blocking on its own, whatever the review skill
   says about tests; where the untested code is itself wrong, report that
-  defect with its failure instead.
+  defect with its failure instead. A test this PR breaks, that fails CI, or
+  that asserts the wrong thing is a `bug` finding, not `test-coverage`.
 - **nitpick**: Minor observation. Take it or leave it.
 
 ### Confidence Guide
