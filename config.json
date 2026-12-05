@@ -383,8 +383,7 @@
         "dashpay/platform",
         "dashpay/grovedb"
       ],
-      "always_run": true,
-      "description": "Maintainer architecture and fix placement: verifies dependency direction and identifies the crate or layer that owns a behavior, including Platform's DPP/Drive/Drive-ABCI/SDK/FFI stack and GroveDB proof and storage boundaries"
+      "description": "Maintainer architecture and fix placement: select only when the diff spans two or more crates/layers or crosses a layer boundary (Platform's DPP/Drive/Drive-ABCI/SDK/wallet/FFI/Swift/Kotlin stack or GroveDB proof and storage boundaries); skip single-crate, test-only, or local UI changes. Verifies dependency direction and identifies which crate or layer owns a behavior"
     },
     {
       "id": "platform-versioning",
@@ -425,6 +424,9 @@
         "dashpay/base-sdk",
         "PastaPastaPasta/dashwallet-desktop"
       ],
+      "phase2_exclude_repos": [
+        "dashpay/platform"
+      ],
       "description": "Rust quality review: error handling discipline (no unwraps in production), architectural patterns, idiomatic Rust usage, proper lifetimes/generics, test structure, performance patterns (unnecessary clones, allocation in hot paths)"
     },
     {
@@ -451,10 +453,9 @@
       "id": "tenderdash-consensus-security",
       "prompt": "prompts/tenderdash-consensus-security.md",
       "repos": [
-        "dashpay/tenderdash",
-        "dashpay/platform"
+        "dashpay/tenderdash"
       ],
-      "description": "TenderDash (Go) consensus and security review: BFT protocol correctness (propose/prevote/precommit, locking, +2/3 thresholds, double-sign / equivocation), validator set + LLMQ quorum signature verification (BLS threshold sigs, quorum hash binding, chain-id and domain separation), vote/commit/block/header validation, evidence handling, light client safety, ABCI app-vs-consensus trust boundary, RPC and P2P input validation, DoS / resource exhaustion (unbounded allocations, slow peers, mempool flooding), Go concurrency (data races, deadlocks, goroutine leaks), nondeterminism in consensus-critical paths. On dashpay/platform: select it for changes to rs-drive-abci ABCI handlers or the consensus path they drive (PrepareProposal/ProcessProposal, ExtendVote/VerifyVoteExtension, FinalizeBlock, vote-extension or withdrawal signing, quorum/validator-set rotation, state sync), where the application must handle every sequence TenderDash produces",
+      "description": "TenderDash (Go) consensus and security review: BFT protocol correctness (propose/prevote/precommit, locking, +2/3 thresholds, double-sign / equivocation), validator set + LLMQ quorum signature verification (BLS threshold sigs, quorum hash binding, chain-id and domain separation), vote/commit/block/header validation, evidence handling, light client safety, ABCI app-vs-consensus trust boundary, RPC and P2P input validation, DoS / resource exhaustion (unbounded allocations, slow peers, mempool flooding), Go concurrency (data races, deadlocks, goroutine leaks), nondeterminism in consensus-critical paths.",
       "trigger_hint": "consensus|vote[ _-]?extension|precommit|prevote|validator|quorum|\\bbls\\b|\\babci\\b|\\bp2p\\b|evidence|light client|chain-id|\\bsign(ing|ature|er)?s?\\b|\\brpc\\b|\\bcommit (round|sig)|extend_?vote|verify_?vote_?extension|(prepare|process)_?proposal|finalize_?block"
     },
     {
