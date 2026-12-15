@@ -39,9 +39,10 @@ in `contrib/ql-lint.qls` or a new suppression should say why.
   change newly misses or newly flags.
 - Item paths (`paths.qll`). Model rows name items as `crate::module::Item`; `secretVariables` rows
   are bare variable names, and `ignoreSinks` rows are a function path plus a local variable. Crate
-  re-exports are deliberately not resolved as a second spelling: each item has one path. A
-  workspace-crate row that names nothing must be reported (the unresolved-model-row rule);
-  dependency rows that match nothing stay silent by design. Do not flag either of these as bugs.
+  re-exports are deliberately not resolved as a second spelling: each item has one path. A row
+  whose crate is in the workspace and whose parent module resolves, but whose item does not, must be
+  reported (the unresolved-model-row rule). Rows whose parent module is absent, and dependency rows
+  that match nothing, stay silent by design. Do not flag that silence as a bug.
 - The data model. A rename, arity change or new meaning of an extensible predicate should update the
   default model and `template/` together. There is no external consumer yet (see the project skill),
   so this is about the repo staying consistent, not about breaking base-sdk.
