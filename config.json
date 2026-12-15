@@ -121,6 +121,15 @@
         "dashpay/platform",
         "dashpay/rust-dashcore"
       ]
+    },
+    {
+      "owner": "dashpay",
+      "name": "codeql-rust",
+      "skill_path": "skills/codeql-rust/",
+      "enabled": true,
+      "sister_repos": [
+        "dashpay/base-sdk"
+      ]
     }
   ],
   "settings": {
@@ -380,7 +389,8 @@
         "thephez/docs-platform",
         "dashpay/quorum-list-server",
         "dashpay/base-sdk",
-        "PastaPastaPasta/dashwallet-desktop"
+        "PastaPastaPasta/dashwallet-desktop",
+        "dashpay/codeql-rust"
       ],
       "description": "Deep security analysis: cryptographic implementations, consensus safety, proof system soundness, race conditions in concurrent code, web/DOM injection, remote dependency boundaries, trust boundary violations, unsafe operations, timing attacks"
     },
