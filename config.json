@@ -130,6 +130,16 @@
       "sister_repos": [
         "dashpay/base-sdk"
       ]
+    },
+    {
+      "owner": "dashpay",
+      "name": "rs-tenderdash-abci",
+      "skill_path": "skills/rs-tenderdash-abci/",
+      "enabled": true,
+      "sister_repos": [
+        "dashpay/tenderdash",
+        "dashpay/platform"
+      ]
     }
   ],
   "settings": {
@@ -390,7 +400,8 @@
         "dashpay/quorum-list-server",
         "dashpay/base-sdk",
         "PastaPastaPasta/dashwallet-desktop",
-        "dashpay/codeql-rust"
+        "dashpay/codeql-rust",
+        "dashpay/rs-tenderdash-abci"
       ],
       "description": "Deep security analysis: cryptographic implementations, consensus safety, proof system soundness, race conditions in concurrent code, web/DOM injection, remote dependency boundaries, trust boundary violations, unsafe operations, timing attacks"
     },
@@ -404,7 +415,8 @@
         "dashpay/rust-dashcore",
         "dashpay/quorum-list-server",
         "dashpay/base-sdk",
-        "PastaPastaPasta/dashwallet-desktop"
+        "PastaPastaPasta/dashwallet-desktop",
+        "dashpay/rs-tenderdash-abci"
       ],
       "phase2_exclude_repos": [
         "dashpay/platform"
