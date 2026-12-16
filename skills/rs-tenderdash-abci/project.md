@@ -27,8 +27,9 @@ lklimek and QuantumExplorer; some PRs are opened by Claudius (an AI agent) on lk
   vote extensions and commits, block/header/state-id hashes), `merkle.rs` (Tenderdash's RFC 6962
   tree: root, Merkle paths, root from a path) and `tracing_span.rs`.
 - `proto/` (`tenderdash-proto`): types generated at build time from Tenderdash's protobuf files,
-  plus hand-written serializers (`serializers/`), time handling and errors. Supports `no_std`
-  (generation mode `tenderdash_nostd`) and tonic gRPC client/server modes.
+  plus hand-written serializers (`serializers/`), time handling and errors. Builds `no_std` when
+  neither the `client` nor the `server` feature is on (`GenerationMode::NoStd`, module
+  `tenderdash_nostd`), and has tonic gRPC client/server modes. Nothing generated is committed.
 - `proto-compiler/` (`tenderdash-proto-compiler`): downloads the Tenderdash source archive for a
   commit-ish, extracts the protos, and runs prost/tonic codegen with the attribute fix-ups in
   `constants.rs`.
@@ -49,7 +50,7 @@ From `AGENTS.md` and `.github/workflows/`:
 
 ```bash
 cargo fmt --all -- --check
-cargo clippy --all-features -- -D warnings
+cargo clippy --all-features -- -D warnings      # AGENTS.md; CI runs clippy only for master
 cargo test --workspace --all-features            # some abci tests start a Tenderdash Docker container
 cargo test -p tenderdash-abci --no-default-features --features server,tcp,unix   # without Docker
 cargo doc --no-deps --all-features
