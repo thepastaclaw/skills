@@ -8,9 +8,10 @@
   find the Tenderdash code it must match in the `dashpay/tenderdash` sister checkout and compare,
   instead of judging the Rust in isolation. That checkout is Tenderdash's `dev` tip, which can be
   ahead of the release this library compiles (`DEFAULT_VERSION` in `proto/build.rs`); its release
-  tags may be missing. Before reporting a mismatch, check the file's history there
-  (`git log -- <path>`): a difference that comes from an unreleased upstream change is not a finding,
-  at most a note.
+  tags may be missing. Compare against the release itself, read with
+  `gh api 'repos/dashpay/tenderdash/contents/<path>?ref=<DEFAULT_VERSION>' --jq .content | base64 -d`
+  (or the PR's `TENDERDASH_COMMITISH`); a difference that only comes from an unreleased upstream
+  change on `dev` is not a finding, at most a note.
 - This is a public repo. GitHub comments are public; avoid private operational context.
 - Respect the PR's stated scope and its "Breaking Changes" section. Put unrelated hardening in
   `out_of_scope_findings`. Prefer few, verified findings over style notes. CI enforces rustfmt on
