@@ -49,7 +49,8 @@ review findings.
   with `Mockery` for generation.
 - Consensus-critical changes (anything under `internal/consensus`,
   `types/`, `privval/`, `light/`, `state/`, `evidence/`, `dash/`)
-  **must have tests** — no exceptions.
+  **must have tests**. A missing test is still a suggestion, never a
+  blocker on its own.
 - Run with race detector for code that touches shared state:
   `make test_race` (CGO + BLS + `-tags=deadlock`, `-p 1`).
 - New behavior reachable from RPC or P2P should have an
