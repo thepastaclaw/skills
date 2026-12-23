@@ -2,9 +2,9 @@
 
 ## Project Purpose
 
-`PastaPastaPasta/yappr` is a public Next.js social app and marketplace built on Dash Platform. It stores posts, replies, likes, follows, profiles, private feeds, encrypted messages, storefront data, orders, tips, bookmarks, and moderation-related documents through Dash Platform contracts.
+`dashpay/yappr` is a public Next.js social app and marketplace built on Dash Platform. It stores posts, replies, likes, follows, profiles, private feeds, encrypted messages, storefront data, orders, tips, bookmarks, and moderation-related documents through Dash Platform contracts.
 
-Repository: `PastaPastaPasta/yappr`.
+Repository: `dashpay/yappr`.
 
 ## Boundaries
 
