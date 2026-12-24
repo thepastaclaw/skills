@@ -2,9 +2,9 @@
 
 ## Project Purpose
 
-`PastaPastaPasta/dashwallet-desktop` is a public, experimental desktop Dash wallet for macOS, Windows and Linux: the DashPay mobile wallets (iOS and Android) adapted to the desktop. It covers Core send and receive, SPV sync, the shielded pool, Platform addresses, DashPay usernames, contacts and invitations, CoinJoin, and owner-side masternode and governance flows. Dash Core (dash-qt) stays the power-user tool; this wallet is not a replacement for running a node.
+`dashpay/dashpay-desktop` is a public, experimental desktop Dash wallet for macOS, Windows and Linux: the DashPay mobile wallets (iOS and Android) adapted to the desktop. It covers Core send and receive, SPV sync, the shielded pool, Platform addresses, DashPay usernames, contacts and invitations, CoinJoin, and owner-side masternode and governance flows. Dash Core (dash-qt) stays the power-user tool; this wallet is not a replacement for running a node.
 
-Repository: `PastaPastaPasta/dashwallet-desktop`, default branch `main`. Releases are tagged `v0.x.y`; every merge to `main` also publishes a preview build.
+Repository: `dashpay/dashpay-desktop`, default branch `main`. Releases are tagged `v0.x.y`; every merge to `main` also publishes a preview build.
 
 The repo is early: README says no security review has been done. It holds real users' recovery phrases, so wallet-safety bugs matter more than polish.
 
