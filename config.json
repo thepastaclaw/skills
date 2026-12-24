@@ -113,8 +113,8 @@
       ]
     },
     {
-      "owner": "PastaPastaPasta",
-      "name": "dashwallet-desktop",
+      "owner": "dashpay",
+      "name": "dashpay-desktop",
       "skill_path": "skills/dashwallet-desktop/",
       "enabled": true,
       "sister_repos": [
@@ -399,7 +399,7 @@
         "thephez/docs-platform",
         "dashpay/quorum-list-server",
         "dashpay/base-sdk",
-        "PastaPastaPasta/dashwallet-desktop",
+        "dashpay/dashpay-desktop",
         "dashpay/codeql-rust",
         "dashpay/rs-tenderdash-abci"
       ],
@@ -415,7 +415,7 @@
         "dashpay/rust-dashcore",
         "dashpay/quorum-list-server",
         "dashpay/base-sdk",
-        "PastaPastaPasta/dashwallet-desktop",
+        "dashpay/dashpay-desktop",
         "dashpay/rs-tenderdash-abci"
       ],
       "phase2_exclude_repos": [
@@ -430,7 +430,7 @@
         "dashpay/platform",
         "dashpay/rust-dashcore",
         "dashpay/dashwallet-ios",
-        "PastaPastaPasta/dashwallet-desktop"
+        "dashpay/dashpay-desktop"
       ],
       "description": "FFI and cross-language boundary review: memory safety across Swift/Rust/WASM boundaries, correct ownership transfer, FFI-safe types, panic safety across FFI, WASM binding correctness, ABI stability"
     },
