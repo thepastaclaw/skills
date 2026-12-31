@@ -152,10 +152,10 @@
     "debounce_minutes": 30
   },
   "review_model_policy": {
-    "name": "muse-ember11-astra63-v17",
-    "version": 17,
-    "fingerprint": "ab7f21bd48ccdeb3ada6ef2ce872b3fbe503c53ed3c80e3348976ca2ceecc7a6",
-    "description": "Every exact head is triaged by gpt-6.2-sol (low effort) into trivial/low/normal/critical (normal is the default; critical requires both a large/intricate diff and a critical surface); the tier sets the reviewer --effort per phase. Phase 1 runs the general reviewer plus rust-quality (when selected) only, on muse-ember-1.1; validated by a fresh distinct gpt-6.2-sol gate verifier (effort medium). The gate scores the verified Phase-1 findings (blocking 3, suggestion 1, nitpick 0) and defers Phase 2 only above 5 points; otherwise Phase-2 gpt-6.2-sol reviewers (general and every selected specialist) run at the tier's phase2 effort and a fresh distinct gpt-6.2-sol final verifier (fixed high) weighs both phases. A trivial tier publishes the final review from Phase 1 alone unless a verified blocker keeps it preliminary. The critical tier is single stage: no gate, the Phase-1 reviewers run beside the Phase-2 reviewers and the final verifier weighs both; a failed Phase 1 is dropped and disclosed. dash-evo-tool, yappr and grovedb have no Phase 1 (straight to Phase 2; trivial at low). Model comparison: on 25% of critical runs every Phase-2 reviewer also runs on gpt-6-astra; the gpt-6.2-sol verifier weighs both sets blind. Outages: while the OpenAI/Codex pool answers with quota errors reviews are paused; no gpt-* lane runs on another model, no new run starts, and a run already in Phase 1 finishes it and waits (v13.1, 2026-11-24: the stand-in missed nearly everything the primary models found on the same code). v11.1 (2026-10-16): same lanes and models; prompts gain the 'introduced or by its nature responsible' scope test, premise/sibling/sequence/base checks, considered_dismissed, tracked-deferral rule and CI-as-evidence rule; Platform/GroveDB gain non-consensus and layer-ownership blocking classes; tenderdash-consensus-security is offered on dashpay/platform ABCI changes. v12 (2026-11-17): every gpt-6.1-sol lane (triage, Phase-1 gate verifier, Phase-2 reviewers, final verifier, degraded sentinel) moves to gpt-6.2-sol at unchanged efforts. v13 (2026-11-17): critical-tier Phase-2 reviewers (and the confirmation pass) run on gpt-6.2-astra at high instead of gpt-6.2-sol at xhigh; verifiers, triage, conversation and stepback stay on gpt-6.2-sol. v14 (2026-12-09): remove the Phase-1 quota ladder (gemini-3.8-flash-high, glm-5.3-flash, muse-spark-1.3-contributor) and run all Phase-1 reviewers on muse-ember-1.1. v15 (2026-12-11): move all gpt-6.2-sol lanes (triage at low, Phase-1 gate verifier at medium, normal/low Phase-2 reviewers at medium, final verifier at medium, degraded sentinel) to gpt-6.3-astra, and move critical-tier Phase-2 reviewers from gpt-6.2-astra to gpt-6.3-astra at high. v16 (2026-12-17): moved Phase-1 reviewers to OpenCode Go opencode-deepseek-v4.1-flash. v17 (2026-12-18): fall back Phase-1 reviewers to muse-ember-1.1 after hitting OpenCode Go weekly usage limit.",
+    "name": "glimmer15-ember11-astra63-v18",
+    "version": 18,
+    "fingerprint": "09d9816e7abdf07f8f1f96b0c742ee955529089ce8f572709c1b627ce4791241",
+    "description": "Every exact head is triaged by gpt-6.2-sol (low effort) into trivial/low/normal/critical (normal is the default; critical requires both a large/intricate diff and a critical surface); the tier sets the reviewer --effort per phase. Phase 1 runs the general reviewer plus rust-quality (when selected) only, on muse-ember-1.1; validated by a fresh distinct gpt-6.2-sol gate verifier (effort medium). The gate scores the verified Phase-1 findings (blocking 3, suggestion 1, nitpick 0) and defers Phase 2 only above 5 points; otherwise Phase-2 gpt-6.2-sol reviewers (general and every selected specialist) run at the tier's phase2 effort and a fresh distinct gpt-6.2-sol final verifier (fixed high) weighs both phases. A trivial tier publishes the final review from Phase 1 alone unless a verified blocker keeps it preliminary. The critical tier is single stage: no gate, the Phase-1 reviewers run beside the Phase-2 reviewers and the final verifier weighs both; a failed Phase 1 is dropped and disclosed. dash-evo-tool, yappr and grovedb have no Phase 1 (straight to Phase 2; trivial at low). Model comparison: on 25% of critical runs every Phase-2 reviewer also runs on gpt-6-astra; the gpt-6.2-sol verifier weighs both sets blind. Outages: while the OpenAI/Codex pool answers with quota errors reviews are paused; no gpt-* lane runs on another model, no new run starts, and a run already in Phase 1 finishes it and waits (v13.1, 2026-11-24: the stand-in missed nearly everything the primary models found on the same code). v11.1 (2026-10-16): same lanes and models; prompts gain the 'introduced or by its nature responsible' scope test, premise/sibling/sequence/base checks, considered_dismissed, tracked-deferral rule and CI-as-evidence rule; Platform/GroveDB gain non-consensus and layer-ownership blocking classes; tenderdash-consensus-security is offered on dashpay/platform ABCI changes. v12 (2026-11-17): every gpt-6.1-sol lane (triage, Phase-1 gate verifier, Phase-2 reviewers, final verifier, degraded sentinel) moves to gpt-6.2-sol at unchanged efforts. v13 (2026-11-17): critical-tier Phase-2 reviewers (and the confirmation pass) run on gpt-6.2-astra at high instead of gpt-6.2-sol at xhigh; verifiers, triage, conversation and stepback stay on gpt-6.2-sol. v14 (2026-12-09): remove the Phase-1 quota ladder (gemini-3.8-flash-high, glm-5.3-flash, muse-spark-1.3-contributor) and run all Phase-1 reviewers on muse-ember-1.1. v15 (2026-12-11): move all gpt-6.2-sol lanes (triage at low, Phase-1 gate verifier at medium, normal/low Phase-2 reviewers at medium, final verifier at medium, degraded sentinel) to gpt-6.3-astra, and move critical-tier Phase-2 reviewers from gpt-6.2-astra to gpt-6.3-astra at high. v16 (2026-12-17): moved Phase-1 reviewers to OpenCode Go opencode-deepseek-v4.1-flash. v17 (2026-12-18): fall back Phase-1 reviewers to muse-ember-1.1 after hitting OpenCode Go weekly usage limit. v18 (2026-12-31): Phase-1 reviewers run on glimmer (Muse Glimmer 1.5 30B on our own Arc B70, no quota) while it has room; muse-ember-1.1 runs them when the card is down, busy, or a glimmer lane fails or takes longer than 30 minutes.",
     "roles": [
       "general",
       "selected-specialists"
@@ -232,6 +232,23 @@
         },
         "effort_note": "default; the triage tier overrides --effort per run and the value used is persisted per lane."
       },
+      "candidates": [
+        {
+          "model": "glimmer",
+          "reasoning": "max",
+          "quota": {
+            "provider": "local",
+            "account": "b70"
+          },
+          "timeout_minutes": 30,
+          "attempts": 1
+        },
+        {
+          "model": "muse-ember-1.1",
+          "reasoning": "max"
+        }
+      ],
+      "quota_reserve": 0.15,
       "verifier": {
         "label": "phase1-sol-verifier",
         "agent": "sol-gate-verifier",
@@ -263,7 +280,7 @@
         "failed deterministic policy validation"
       ],
       "admit_phase2_when": "gate points (blocking 3, suggestion 1, nitpick 0) <= 5",
-      "technical_failure_route": "fail_closed; no alternate-model reviewer substitution",
+      "technical_failure_route": "next candidate; the last one fails closed",
       "specialists": [
         "rust-quality"
       ],
